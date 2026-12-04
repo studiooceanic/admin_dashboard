@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Admin Dashboard CRM
 
-## Getting Started
+Frontend-only dashboard built with Next.js, React, and Bootstrap.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `src/app/page.tsx`. The page auto-updates as you edit the file.
+## Demo API
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The interface uses a client-side mock API in `src/lib/mock-api.ts`. There are no Next.js API routes, database connection, or server authentication. The mock API simulates:
 
-## Learn More
+- `POST /auth/login`
+- `POST /auth/signup`
+- `POST /auth/logout`
+- `GET /dashboard`
+- `GET /dashboard/users`
+- `GET /dashboard/inquiries`
+- `GET /dashboard/products`
+- `POST /dashboard/product/add`
+- `PUT /dashboard/product/:id`
+- `DELETE /dashboard/product/:id`
+- `GET /dashboard/categories`
+- `POST /dashboard/category/add`
+- `PUT /dashboard/category/:id`
+- `DELETE /dashboard/category/:id`
 
-To learn more about Next.js, take a look at the following resources:
+Sample products, users, inquiries, and categories are included. Product and category changes and the demo session are saved in browser `localStorage`. Login accepts any valid email and a password of at least six characters; this is demo behavior, not real authentication. All dashboard data tables use TanStack Table for sorting, search, and pagination.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To connect a real backend later, replace the mock handlers in `src/lib/mock-api.ts` with HTTP requests to that API.
