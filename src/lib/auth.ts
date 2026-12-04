@@ -1,15 +1,19 @@
-import mongoose from "mongoose";
+import { SignJWT, jwtVerify } from "jose";
 
-const MONGODB_URI = process.env.MONGODB_URI!;
+const secret = new TextEncoder().encode(process.env.JWT_SECRET);
 
-const globalWithMongoose = global as typeof globalThis & {
-  mongooseCache?: { conn: typeof mongoose | null; promise: Promise<typeof mongoose> | null };
-};
-const cached = (globalWithMongoose.mongooseCache ??= { conn: null, promise: null });
+export async function signToken(payload: { id: string; email: string }) {
+  return new SignJWT(payload)
+    .setProtectedHeader({ alg: "HS256" })
+    .setExpirationTime("7d")
+    .sign(secret);
+}
 
-export async function connectDB() {
-  if (cached.conn) return cached.conn;
-  cached.promise ??= mongoose.connect(MONGODB_URI);
-  cached.conn = await cached.promise;
-  return cached.conn;
+export async function verifyToken(token: string) {
+  try {
+    const { payload } = await jwtVerify(token, secret);
+    return payload;
+  } catch {
+    return null;
+  }
 }

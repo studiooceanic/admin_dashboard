@@ -1,6 +1,7 @@
+import { NextResponse } from "next/server";
+
 export async function POST() {
-  return Response.json(
-    { error: "Logout is not implemented yet." },
-    { status: 501 },
-  );
+  const res = NextResponse.json({ message: "Logged out" });
+  res.cookies.set("token", "", { httpOnly: true, maxAge: 0, path: "/" });
+  return res;
 }

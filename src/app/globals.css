@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
+* {
+  box-sizing: border-box;
+}
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* ======== Auth Form Style ========= */
+.login-box{padding: 2rem;border-radius: 0.5rem;box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);}
+.heading-text{ font-size: 1.5rem; font-weight: 700; padding-bottom: 1rem;color: #000;}
+.login-form-email input{ padding: 0.5rem; border-radius: 0.25rem; color: #495057; border: 1px solid #ced4da; margin-bottom: 1rem;}
+.login-form-email input::placeholder, .login-form-password input::placeholder{
+  color: #6c757d;
+}
+.login-form-error{font-size: 0.875rem; color: #dc3545; margin-bottom: 1rem; background-color: transparent; display: flex; align-items: center; justify-content: center;}
+.login-form-password input{ padding: 0.5rem; border-radius: 0.25rem; color: #495057; border: 1px solid #ced4da; margin-bottom: 1rem;}
+.login-form-btn{ padding: 0.5rem; border-radius: 0.25rem; background-color: #343a40; color: #ffffff; border: none; width: 100%;}
+.login-form-text{ font-size: 0.875rem; color: #6c757d; margin-top: 1rem;}
+.login-form-link{ 
+  color: #0d6efd;
 }
